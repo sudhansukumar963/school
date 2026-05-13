@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greenfield School</title>
+    <style>
+        /* General Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: #003d99;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .school-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+            text-decoration: underline;
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            color: #003d99;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid #003d99;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Home Section */
+        #home {
+            text-align: center;
+        }
+
+        .banner {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #003d99 0%, #0066ff 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            font-weight: bold;
+        }
+
+        .welcome-message {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-btn {
+            background-color: #003d99;
+            color: white;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .welcome-btn:hover {
+            background-color: #0050cc;
+            transform: translateY(-2px);
+        }
+
+        .welcome-btn:active {
+            transform: translateY(0);
+        }
+
+        /* About Section */
+        #about {
+            line-height: 1.8;
+        }
+
+        #about p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        /* Courses Section */
+        #courses {
+            display: block;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .course-card {
+            background: linear-gradient(135deg, #e8f4f8 0%, #d4e9f7 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 5px solid #003d99;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 61, 153, 0.2);
+        }
+
+        .course-card h3 {
+            color: #003d99;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* Contact Section */
+        #contact {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #003d99;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Arial', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #003d99;
+            box-shadow: 0 0 5px rgba(0, 61, 153, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background-color: #003d99;
+            color: white;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #0050cc;
+            transform: translateY(-2px);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #003d99;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .school-name {
+                font-size: 1.5rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            main {
+                padding: 0 1rem;
+            }
+
+            section {
+                padding: 1.5rem;
+                margin: 2rem 0;
+            }
+
+            section h2 {
+                font-size: 1.5rem;
+            }
+
+            .banner {
+                height: 200px;
+                font-size: 1.5rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .welcome-message {
+                font-size: 1rem;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            textarea {
+                padding: 0.6rem;
+            }
+
+            .welcome-btn,
+            .submit-btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-container {
+                padding: 0 1rem;
+            }
+
+            nav ul {
+                gap: 0.5rem;
+            }
+
+            nav a {
+                font-size: 0.8rem;
+            }
+
+            .school-name {
+                font-size: 1.2rem;
+            }
+
+            section h2 {
+                font-size: 1.3rem;
+            }
+
+            .banner {
+                height: 150px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="header-container">
+            <div class="school-name">🎓 Greenfield School</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home">
+            <div class="banner">Welcome to Greenfield School</div>
+            <div class="welcome-message">
+                <p>Discover excellence in education. We provide quality learning experiences that help students achieve their dreams.</p>
+            </div>
+            <button class="welcome-btn" onclick="showWelcomeMessage()">Click Me!</button>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Us</h2>
+            <p>Greenfield School is a premier educational institution dedicated to nurturing young minds and fostering academic excellence. With a team of experienced educators and modern facilities, we strive to provide a supportive and stimulating learning environment.</p>
+            <p>Our mission is to empower students with knowledge, critical thinking skills, and moral values that will serve them throughout their lives. We believe in a holistic approach to education that combines academics with extracurricular activities and character development.</p>
+            <p>Since our establishment, we have been committed to helping students achieve their full potential and become responsible global citizens.</p>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses">
+            <h2>Our Courses</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <h3>📚 Mathematics</h3>
+                    <p>Master fundamental and advanced mathematical concepts including algebra, geometry, calculus, and statistics. Build problem-solving skills essential for STEM fields.</p>
+                </div>
+                <div class="course-card">
+                    <h3>🌍 Science</h3>
+                    <p>Explore the wonders of physics, chemistry, and biology through hands-on experiments and interactive learning. Understand the natural world and develop scientific thinking.</p>
+                </div>
+                <div class="course-card">
+                    <h3>📖 English Literature</h3>
+                    <p>Develop communication and analytical skills through literature, grammar, and composition. Learn to express ideas effectively and appreciate the beauty of language.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p style="margin-bottom: 1.5rem;">Have questions? We'd love to hear from you! Fill out the form below and we'll get back to you as soon as possible.</p>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message:</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Greenfield School. All rights reserved.</p>
+        <p>Address: 123 Education Lane, Learning City | Phone: (555) 123-4567</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Show welcome message when button is clicked
+        function showWelcomeMessage() {
+            alert("Welcome to our school! We're excited to have you here. 🎓");
+        }
+
+        // Validate and handle contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Check if fields are empty
+            if (name === '' || email === '' || message === '') {
+                alert('Error: Please fill in all fields.');
+                return;
+            }
+
+            // Validate email format using regular expression
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                alert('Error: Please enter a valid email address.');
+                return;
+            }
+
+            // If validation passes, show success message
+            alert('Success! Your message has been sent. Thank you for contacting us!');
+
+            // Clear the form
+            document.getElementById('contactForm').reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(event) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    event.preventDefault();
+                    const section = document.querySelector(href);
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
